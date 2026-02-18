@@ -1,11 +1,8 @@
 package com.clock;
-import com.clock.Clock;
-import com.clock.TimeDisplay;
-import com.clock.TimeUpdater;
 
 public class Main {
 
-    public static void main(String[] args) {
+    static void main() {
 
         Clock clock = new Clock();
 
@@ -20,5 +17,8 @@ public class Main {
         // Start both threads
         updater.start();
         display.start();
+
+        // Pause
+        clock.pause();
     }
 }

@@ -13,19 +13,28 @@ public class Clock {
 
     //Continuously updates the current time every second.
     public void updateTime() {
-        while (true) {
+        boolean running = true;
+
+        while (running) {
             synchronized (this) {
                 currentTime = formatter.format(new Date());
             }
 
             try {
-                Thread.sleep(1000); // Update every second
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                 System.out.println("Time update thread interrupted");
+                running = false; // allows loop to exit gracefully
             }
         }
     }
-
+    void pause() {
+        try {
+            Thread.sleep((long) 1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
     //Returns the most recently updated time.
     public synchronized String getCurrentTime() {
         return currentTime;
